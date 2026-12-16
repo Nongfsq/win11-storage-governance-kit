@@ -8,7 +8,9 @@ Use this model before recommending deletion, migration, environment changes, pac
 - Prefer official app/system tools before filesystem surgery.
 - Prefer migration by configuration before junctions.
 - Prefer quarantine before deletion when the content is not plainly regenerable.
-- Prefer placeholders in reusable materials. Do not include personal paths or local package inventories unless the user asks for a local audit.
+- Prefer copy, hash-verify, then delete over one-step moves of large data.
+- Prefer leaving data where it is when a move has no named benefit.
+- Prefer placeholders in reusable materials. Do not include personal paths, drive layouts, account IDs, or local package inventories unless the user asks for a local audit.
 
 ## Risk Classes
 
@@ -44,7 +46,7 @@ Move by supported configuration first:
 - Scoop root/cache.
 - winget portable root and default download directory.
 - npm/pnpm/pip/uv/NuGet/Rust/Bun/HuggingFace/Torch/Playwright/Puppeteer caches.
-- Game libraries through Steam/Epic/Xbox settings.
+- Game libraries through each launcher's move or locate feature (Steam, Epic, EA, Ubisoft, Xbox).
 - AI model directories through app settings or environment variables.
 
 ### Investigate First
@@ -57,6 +59,8 @@ Do not delete until classified:
 - `ProgramData` service databases.
 - Indexer databases.
 - Installer caches that appear orphaned.
+- Folders that use hard links (freed space and copy size differ from the shown size).
+- Game install folders shared by more than one library entry.
 
 ### Do Not Touch Manually
 
@@ -71,6 +75,7 @@ Do not manually delete or junction:
 - Security software directories
 - Driver stores and active driver service directories
 - Password stores, authentication state, and device-bound app databases
+- Protected Store/Xbox game install folders (use the app's Move instead)
 
 ## Junction Rule
 
@@ -84,3 +89,24 @@ Use junctions only when all are true:
 6. The app is tested immediately after the move.
 
 Avoid junctions for chat apps, browser profile roots, app identities, databases, and system directories.
+
+## Data Move Rule
+
+Move large data only when all are true:
+
+1. The benefit is named: performance, space, or consolidation.
+2. The owning app or launcher is closed, or its own move feature is used.
+3. The copy is verified by hash with zero differences before the source is deleted.
+4. A deletion larger than the Recycle Bin is confirmed by the user as permanent.
+5. Every reference to the old path is updated: environment variables, PATH, junctions, shortcuts, launcher records, uninstall entries.
+6. The app is tested at the new location.
+
+## Partition Rule
+
+Change partitions only when all are true:
+
+1. Physical order allows it: extensions take adjacent space on the right; shrinks come from the end.
+2. The target size is above the supported minimum with margin.
+3. Data on affected partitions is backed up and hash-verified.
+4. Any script checks disk model, disk number, partition count, and partition number, and aborts on a mismatch.
+5. The user has seen the alternatives, including a professional partition tool.

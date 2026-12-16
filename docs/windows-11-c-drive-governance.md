@@ -4,9 +4,11 @@
 > 适用对象：普通 Win11 设备、重度软件用户、开发者工作站、AI/游戏/多浏览器 Profile 用户。  
 > 核心原则：先识别、再分类、再清理；优先使用官方入口；只迁移可迁移的数据；对系统缓存和安装器缓存保持克制。
 
+> 姊妹篇：清完 C 盘，搬出去的东西落在哪、怎么搬、搬完是否还对，见 [整机存储治理](windows-11-multi-drive-governance.md)。
+
 ## 隐私与模板化声明
 
-这份文档是通用模板，不应固化任何人的真实用户名、主目录、机器名、环境变量值、会话记录、软件登录状态或私有项目路径。文档中的盘符规划是一种匿名化的参考设备画像，用于展示如何把系统盘、普通软件、工具、开发缓存、下载和大文件分层管理。实际用于他人设备时，应先替换成对方自己的盘符、目录命名和备份策略。
+这份文档是通用模板，不应固化任何人的真实用户名、主目录、机器名、环境变量值、会话记录、软件登录状态或私有项目路径。文档中的盘符一律用角色占位符（如 `<ToolsDrive>`、`<DevDrive>`），是一种匿名化的参考设备画像，用于展示如何把系统盘、普通软件、工具、开发缓存、下载和大文件分层管理。实际用于他人设备时，应先替换成对方自己的盘符、目录命名和备份策略。
 
 除非用户明确要求“检查本机”或“在这台机器上执行”，否则基于本方案的 agent/脚本都应该只输出计划、模板和检查清单，不主动读取 `%USERPROFILE%`、`AppData`、注册表、环境变量或包管理器配置。
 
@@ -355,7 +357,7 @@ vssadmin list shadowstorage
 安全做法不是删除，而是：
 
 1. 扫描生成报告。
-2. 只移动到隔离目录，例如 `F:\File\Quarantine\WindowsInstaller\YYYYMMDD-HHMMSS`。
+2. 只移动到隔离目录，例如 `<DataDrive>:\Quarantine\WindowsInstaller\YYYYMMDD-HHMMSS`。
 3. 保留恢复脚本。
 4. 使用电脑几天到几周，确认安装/卸载/更新不报错。
 5. 再决定删除隔离目录。
@@ -372,15 +374,15 @@ vssadmin list shadowstorage
 
 - 不要手动搬目录。
 - 优先卸载不用的软件。
-- 重新安装到目标盘，例如 `D:\Software`。
+- 重新安装到目标盘，例如 `<SoftwareDrive>:\Software`。
 - 对支持 portable 的工具，改用 Scoop 或手动 portable 目录。
-- 对开发工具，优先安装到 `E:\DevTools`。
+- 对开发工具，优先安装到 `<ToolsDrive>:\DevTools`。
 
 适合迁出的软件：
 
-- 大型 GUI 软件：安装到 `D:\Software`
-- 小型工具：安装到 `D:\Tools`
-- 开发工具链：安装到 `E:\DevTools`
+- 大型 GUI 软件：安装到 `<SoftwareDrive>:\Software`
+- 小型工具：安装到 `<ToolsDrive>:\Tools`
+- 开发工具链：安装到 `<ToolsDrive>:\DevTools`
 - 游戏和大型素材：安装到专用盘或 `W:`
 
 不适合手动迁出的软件：
@@ -432,7 +434,7 @@ vssadmin list shadowstorage
 - 清 cache，不清 data。
 - 用应用设置改路径。
 - 对明确可再生成缓存使用 junction。
-- 对用户级安装软件，通过重装迁移到 `D:\Software` 或 `E:\DevTools`。
+- 对用户级安装软件，通过重装迁移到 `<SoftwareDrive>:\Software` 或 `<ToolsDrive>:\DevTools`。
 - 对聊天记录/数据库先备份，再按应用规则迁移。
 
 ### 8.1 `AppData\Local`
@@ -603,12 +605,12 @@ winget settings export
 ```json
 {
   "installBehavior": {
-    "defaultInstallRoot": "D:\\Software",
-    "portablePackageUserRoot": "D:\\Tools\\WingetPortable",
-    "portablePackageMachineRoot": "D:\\Tools\\WingetPortableMachine"
+    "defaultInstallRoot": "<SoftwareDrive>:\\Software",
+    "portablePackageUserRoot": "<ToolsDrive>:\\Tools\\WingetPortable",
+    "portablePackageMachineRoot": "<ToolsDrive>:\\Tools\\WingetPortableMachine"
   },
   "downloadBehavior": {
-    "defaultDownloadDirectory": "F:\\File\\Download\\winget"
+    "defaultDownloadDirectory": "<DataDrive>:\\Downloads\\winget"
   }
 }
 ```
@@ -653,15 +655,15 @@ scoop list
 建议路径：
 
 ```powershell
-$env:SCOOP = 'D:\Tools\Scoop'
-$env:SCOOP_GLOBAL = 'D:\Tools\ScoopGlobal'
+$env:SCOOP = '<ToolsDrive>:\Tools\Scoop'
+$env:SCOOP_GLOBAL = '<ToolsDrive>:\Tools\ScoopGlobal'
 ```
 
 如果是开发工具，也可以放在：
 
 ```text
-E:\DevTools\Scoop
-E:\DevTools\ScoopGlobal
+<ToolsDrive>:\Tools\Scoop
+<ToolsDrive>:\Tools\ScoopGlobal
 ```
 
 ### 10.4 实用分工
@@ -686,14 +688,16 @@ E:\DevTools\ScoopGlobal
 开发者机器的 C 盘膨胀，常见元凶是包缓存、浏览器二进制、模型缓存。建议统一迁到：
 
 ```text
-E:\DevTools\Caches
+<DevDrive>:\Caches
 ```
+
+`<DevDrive>` 指 Dev Drive（ReFS）；机器上没有 Dev Drive 时，换成最快的非系统 NTFS 盘即可，命令不变。开发工具本体（SDK、编译器、引擎）不要放进 Dev Drive。
 
 ### 11.1 npm
 
 ```powershell
-npm config set prefix E:\DevTools\npm-global
-npm config set cache E:\DevTools\Caches\npm
+npm config set prefix <ToolsDrive>:\DevTools\npm-global
+npm config set cache <DevDrive>:\Caches\npm
 npm cache verify
 ```
 
@@ -707,7 +711,7 @@ npm config get cache
 ### 11.2 pnpm
 
 ```powershell
-pnpm config set store-dir E:\DevTools\Caches\pnpm-store
+pnpm config set store-dir <DevDrive>:\Caches\pnpm-store
 ```
 
 确认：
@@ -728,32 +732,32 @@ pip cache purge
 长期迁移可以设置用户环境变量：
 
 ```powershell
-[Environment]::SetEnvironmentVariable('PIP_CACHE_DIR', 'E:\DevTools\Caches\pip', 'User')
+[Environment]::SetEnvironmentVariable('PIP_CACHE_DIR', '<DevDrive>:\Caches\pip', 'User')
 ```
 
 ### 11.4 uv
 
 ```powershell
-[Environment]::SetEnvironmentVariable('UV_CACHE_DIR', 'E:\DevTools\Caches\uv', 'User')
+[Environment]::SetEnvironmentVariable('UV_CACHE_DIR', '<DevDrive>:\Caches\uv', 'User')
 ```
 
 ### 11.5 HuggingFace
 
 ```powershell
-[Environment]::SetEnvironmentVariable('HF_HOME', 'E:\DevTools\Caches\huggingface', 'User')
-[Environment]::SetEnvironmentVariable('HF_HUB_CACHE', 'E:\DevTools\Caches\huggingface\hub', 'User')
+[Environment]::SetEnvironmentVariable('HF_HOME', '<DevDrive>:\Caches\huggingface', 'User')
+[Environment]::SetEnvironmentVariable('HF_HUB_CACHE', '<DevDrive>:\Caches\huggingface\hub', 'User')
 ```
 
 ### 11.6 Torch
 
 ```powershell
-[Environment]::SetEnvironmentVariable('TORCH_HOME', 'E:\DevTools\Caches\torch', 'User')
+[Environment]::SetEnvironmentVariable('TORCH_HOME', '<DevDrive>:\Caches\torch', 'User')
 ```
 
 ### 11.7 Playwright
 
 ```powershell
-[Environment]::SetEnvironmentVariable('PLAYWRIGHT_BROWSERS_PATH', 'E:\DevTools\Caches\ms-playwright', 'User')
+[Environment]::SetEnvironmentVariable('PLAYWRIGHT_BROWSERS_PATH', '<DevDrive>:\Caches\ms-playwright', 'User')
 ```
 
 迁移后需要重新安装浏览器：
@@ -765,7 +769,7 @@ playwright install
 ### 11.8 Puppeteer
 
 ```powershell
-[Environment]::SetEnvironmentVariable('PUPPETEER_CACHE_DIR', 'E:\DevTools\Caches\puppeteer', 'User')
+[Environment]::SetEnvironmentVariable('PUPPETEER_CACHE_DIR', '<DevDrive>:\Caches\puppeteer', 'User')
 ```
 
 ### 11.9 NuGet / .NET
@@ -779,7 +783,7 @@ dotnet nuget locals all --clear
 迁移全局包目录：
 
 ```powershell
-[Environment]::SetEnvironmentVariable('NUGET_PACKAGES', 'E:\DevTools\Caches\nuget\packages', 'User')
+[Environment]::SetEnvironmentVariable('NUGET_PACKAGES', '<DevDrive>:\Caches\nuget\packages', 'User')
 ```
 
 ### 11.10 Rust / Cargo / rustup
@@ -787,8 +791,8 @@ dotnet nuget locals all --clear
 适合新机器或重装前设置：
 
 ```powershell
-[Environment]::SetEnvironmentVariable('CARGO_HOME', 'E:\DevTools\Caches\cargo', 'User')
-[Environment]::SetEnvironmentVariable('RUSTUP_HOME', 'E:\DevTools\Caches\rustup', 'User')
+[Environment]::SetEnvironmentVariable('CARGO_HOME', '<DevDrive>:\Caches\cargo', 'User')
+[Environment]::SetEnvironmentVariable('RUSTUP_HOME', '<DevDrive>:\Caches\rustup', 'User')
 ```
 
 如果已经安装 Rust，迁移前先关闭相关终端和 IDE，再移动目录，并测试：
@@ -803,13 +807,13 @@ cargo --version
 Bun 的安装目录通常由 `BUN_INSTALL` 控制。缓存变量需要按当前 Bun 版本确认。可采用：
 
 ```powershell
-[Environment]::SetEnvironmentVariable('BUN_INSTALL', 'E:\DevTools\Bun', 'User')
+[Environment]::SetEnvironmentVariable('BUN_INSTALL', '<ToolsDrive>:\DevTools\Bun', 'User')
 ```
 
 如当前版本支持 `BUN_CACHE_DIR`，可以设置：
 
 ```powershell
-[Environment]::SetEnvironmentVariable('BUN_CACHE_DIR', 'E:\DevTools\Caches\bun', 'User')
+[Environment]::SetEnvironmentVariable('BUN_CACHE_DIR', '<DevDrive>:\Caches\bun', 'User')
 ```
 
 ### 11.12 迁移后的注意事项
@@ -822,6 +826,8 @@ Bun 的安装目录通常由 `BUN_INSTALL` 控制。缓存变量需要按当前 
 4. 再清理 C 盘旧缓存。
 
 不要在设置没生效前删除旧缓存。
+
+还要检查「更具体的变量优先」：例如 `HF_HUB_CACHE`、旧的 `HUGGINGFACE_HUB_CACHE`、已弃用的 `TRANSFORMERS_CACHE` 会覆盖 `HF_HOME`。只改 `HF_HOME` 时，要把这些过时的具体变量一起改掉或删掉；以前建的 junction（如 `~\.cache\*`）也要一起改指新位置。详见 [整机存储治理](windows-11-multi-drive-governance.md) 第 6 节。
 
 ---
 
@@ -851,7 +857,7 @@ Chrome 本体可以通过 winget 或官方安装器管理；但 Chrome User Data
 
 1. 保留 Profile 在 C。
 2. 定期清各 Profile 的 `Cache`、`Code Cache`、`GPUCache`。
-3. 对下载目录迁移到 `F:\File\Download`。
+3. 对下载目录迁移到 `<DataDrive>:\Downloads`。
 4. 对浏览器临时测试 Profile 放到项目或缓存盘。
 
 ---
@@ -882,7 +888,7 @@ NVIDIA/DirectX 缓存常见位置：
 
 NVIDIA 控制面板里的 Shader Cache Size 控制驱动 shader cache 的上限。设成 100GB 表示允许缓存增长到更大，减少频繁重编译，但如果默认缓存仍在 C 盘，就可能继续吃 C 盘。
 
-### 13.3 能不能迁移到 W 盘
+### 13.3 能不能迁移到游戏盘
 
 可以对特定缓存目录使用 NTFS junction，但只建议迁移“可再生成缓存”，不要迁移驱动主目录。
 
@@ -890,7 +896,7 @@ NVIDIA 控制面板里的 Shader Cache Size 控制驱动 shader cache 的上限�
 
 ```powershell
 $source = "$env:LOCALAPPDATA\NVIDIA\DXCache"
-$target = "W:\Caches\NVIDIA\DXCache"
+$target = "<GamesDrive>:\Caches\NVIDIA\DXCache"
 
 New-Item -ItemType Directory -Force -Path $target | Out-Null
 if (Test-Path -LiteralPath $source) {
@@ -933,7 +939,7 @@ Rename-Item "$env:LOCALAPPDATA\NVIDIA\DXCache.backup" "DXCache"
 
 建议：
 
-- 把默认下载目录改到 `F:\File\Download`。
+- 把默认下载目录改到 `<DataDrive>:\Downloads`。
 - 不再使用的软件先卸载，再删除残留目录。
 - 删除前看是否有未完成下载或需要保留的文件。
 
@@ -1015,10 +1021,10 @@ C:\Users\<User>\AppData\Local\Programs
 
 1. 用应用自带卸载器或 winget 卸载。
 2. 删除残留 updater/cache。
-3. 重新安装到 `D:\Software` 或 `E:\DevTools`。
+3. 重新安装到 `<SoftwareDrive>:\Software` 或 `<ToolsDrive>:\DevTools`。
 4. 如果安装器不支持路径，考虑 Scoop/portable 版本。
 
-不要直接把 `AppData\Local\Programs` 整体 junction 到 D 盘。里面的软件更新器、卸载器、快捷方式和注册表记录复杂，整体迁移容易制造坏安装记录。
+不要直接把 `AppData\Local\Programs` 整体 junction 到软件盘。里面的软件更新器、卸载器、快捷方式和注册表记录复杂，整体迁移容易制造坏安装记录。
 
 ### 15.2 JetBrains / VS / SDK
 
@@ -1057,21 +1063,21 @@ AI/ML 工具很容易把 C 盘塞满：
 建议统一：
 
 ```text
-E:\DevTools\Caches
-W:\Models
+<DevDrive>:\Caches
+<ModelDrive>:\Models
 ```
 
 示例：
 
 ```powershell
-[Environment]::SetEnvironmentVariable('HF_HOME', 'E:\DevTools\Caches\huggingface', 'User')
-[Environment]::SetEnvironmentVariable('TORCH_HOME', 'E:\DevTools\Caches\torch', 'User')
+[Environment]::SetEnvironmentVariable('HF_HOME', '<DevDrive>:\Caches\huggingface', 'User')
+[Environment]::SetEnvironmentVariable('TORCH_HOME', '<DevDrive>:\Caches\torch', 'User')
 ```
 
 对于模型本体，建议放：
 
 ```text
-W:\Models
+<ModelDrive>:\Models
 ```
 
 不要把模型放在 `AppData` 或项目目录里长期堆积。
@@ -1107,7 +1113,7 @@ NTFS junction 是强工具，但不能滥用。
 
 ```powershell
 $source = 'C:\Path\To\Cache'
-$target = 'E:\DevTools\Caches\AppName\Cache'
+$target = '<DevDrive>:\Caches\AppName\Cache'
 $backup = "$source.backup"
 
 # 1. 关闭相关软件
@@ -1178,30 +1184,32 @@ Rename-Item -LiteralPath 'C:\Path\To\Cache.backup' -NewName 'Cache'
 
 ## 19. 推荐盘符规划
 
-可按机器情况调整。一个适合重度用户/开发者的规划：
+以下都是角色占位符，不是任何真实设备的盘符。按机器的硬盘数量和介质合并或拆分角色，详见 [整机存储治理](windows-11-multi-drive-governance.md)。一个适合重度用户/开发者的规划：
 
 ```text
 C:\        Windows、驱动、必要系统组件、少量必须留在 C 的应用数据
-D:\Software 普通 GUI 软件
-D:\Tools    小型工具、portable 工具、Scoop
-E:\DevTools 开发工具链、SDK、开发缓存
-F:\File     下载、备份、隔离区、文档归档
-W:\         游戏、大模型、shader cache、大型素材
+<SoftwareDrive>:\Software 普通 GUI 软件
+<ToolsDrive>:\Tools      小型工具、portable 工具、Scoop
+<ToolsDrive>:\DevTools   开发工具链、SDK、引擎（普通 NTFS）
+<DevDrive>:\             源码、包缓存、构建产物（有 Dev Drive 时；没有就放最快的非系统 NTFS 盘）
+<DataDrive>:\            下载、备份、隔离区、文档归档
+<GamesDrive>:\           游戏、shader cache、大型素材
+<ModelDrive>:\           大模型
 ```
 
 具体例子：
 
 ```text
-F:\File\Download\winget
-F:\File\Quarantine\WindowsInstaller
-E:\DevTools\Caches\npm
-E:\DevTools\Caches\pip
-E:\DevTools\Caches\huggingface
-E:\DevTools\Caches\ms-playwright
-D:\Tools\Scoop
-D:\Software\Notion
-W:\Caches\NVIDIA
-W:\Models
+<DataDrive>:\Downloads\winget
+<DataDrive>:\Quarantine\WindowsInstaller
+<DevDrive>:\Caches\npm
+<DevDrive>:\Caches\pip
+<DevDrive>:\Caches\huggingface
+<DevDrive>:\Caches\ms-playwright
+<ToolsDrive>:\Tools\Scoop
+<SoftwareDrive>:\Software\Notion
+<GamesDrive>:\Caches\NVIDIA
+<ModelDrive>:\Models
 ```
 
 ---
@@ -1221,14 +1229,14 @@ W:\Models
 
 ### 第二阶段：迁移会复发的大头
 
-1. 把下载目录改到 `F:\File\Download`。
+1. 把下载目录改到 `<DataDrive>:\Downloads`。
 2. 配置 winget 默认下载目录和 portable root。
-3. 把 Scoop root 放到 `D:\Tools` 或 `E:\DevTools`。
-4. 把开发缓存迁到 `E:\DevTools\Caches`。
-5. 把 AI 模型迁到 `W:\Models`。
+3. 把 Scoop root 放到 `<ToolsDrive>:\Tools` 或 `<ToolsDrive>:\DevTools`。
+4. 把开发缓存迁到 `<DevDrive>:\Caches`。
+5. 把 AI 模型迁到 `<ModelDrive>:\Models`。
 6. 把游戏库迁到专用盘。
 7. Store 应用通过设置移动。
-8. 大型 GUI 软件卸载后重装到 `D:\Software`。
+8. 大型 GUI 软件卸载后重装到 `<SoftwareDrive>:\Software`。
 
 ### 第三阶段：处理系统和安装器大头
 
@@ -1333,18 +1341,18 @@ W:\Models
 
 ```powershell
 New-Item -ItemType Directory -Force -Path `
-  'D:\Software',
-  'D:\Tools',
-  'E:\DevTools',
-  'E:\DevTools\Caches',
-  'F:\File\Download',
-  'F:\File\Backup',
-  'F:\File\Quarantine',
-  'W:\Models',
-  'W:\Caches'
+  '<SoftwareDrive>:\Software',
+  '<ToolsDrive>:\Tools',
+  '<ToolsDrive>:\DevTools',
+  '<DevDrive>:\Caches',
+  '<DataDrive>:\Downloads',
+  '<DataDrive>:\Backups',
+  '<DataDrive>:\Quarantine',
+  '<ModelDrive>:\Models',
+  '<GamesDrive>:\Caches'
 ```
 
-3. 设置下载目录到 `F:\File\Download`。
+3. 设置下载目录到 `<DataDrive>:\Downloads`。
 4. 设置 Store 新应用保存位置。
 5. 安装 Scoop 到非 C 盘。
 6. 配置 winget settings。

@@ -1,18 +1,19 @@
 {
   "name": "win11-storage-governance-kit",
-  "version": "0.1.0",
-  "description": "Open-source Codex Skills kit for Windows 11 C-drive cleanup, storage migration, cache relocation, and package-manager governance.",
+  "version": "0.2.0",
+  "description": "Open-source Codex Skills kit for Windows 11 storage governance: C-drive cleanup first, then whole-machine drive roles, verified migrations, game library moves, cache relocation, and package-manager governance.",
   "license": "MIT",
   "repository": "https://github.com/Nongfsq/win11-storage-governance-kit",
   "skills": [
     {
       "name": "win11-storage-governance",
       "path": "skills/win11-storage-governance",
-      "description": "Create safe Windows 11 C-drive cleanup and storage migration plans."
+      "description": "Create safe Windows 11 storage plans from C-drive cleanup to whole-machine layout and verified migrations."
     }
   ],
   "docs": [
-    "docs/windows-11-c-drive-governance.md"
+    "docs/windows-11-c-drive-governance.md",
+    "docs/windows-11-multi-drive-governance.md"
   ],
   "privacy": {
     "default_mode": "template-only",
@@ -25,7 +26,10 @@
       "package inventories",
       "environment variable dumps",
       "logs",
-      "chat databases"
+      "chat databases",
+      "account IDs",
+      "real drive layouts",
+      "disk serial numbers"
     ]
   }
 }

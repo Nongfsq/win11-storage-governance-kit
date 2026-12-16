@@ -4,7 +4,9 @@
 
 - Windows 11 devices.
 - Codex-style skills using `SKILL.md` frontmatter.
-- PowerShell examples for Windows operations.
+- PowerShell examples for Windows operations (PowerShell 7 recommended).
+- Dev Drive guidance applies only to Windows 11 builds that support Dev Drive; every plan has a no-Dev-Drive path.
+- Partition guidance covers Windows' built-in tools; third-party partition managers are mentioned as an option, not required.
 
 ## Agent Compatibility
 
