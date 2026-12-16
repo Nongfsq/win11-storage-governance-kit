@@ -5,6 +5,8 @@
 > 核心原则：先识别、再分类、再清理；优先使用官方入口；只迁移可迁移的数据；对系统缓存和安装器缓存保持克制。
 
 > 姊妹篇：清完 C 盘，搬出去的东西落在哪、怎么搬、搬完是否还对，见 [整机存储治理](windows-11-multi-drive-governance.md)。
+>
+> 这是给人看的可选读物；agent 以 `skills/win11-storage-governance/` 下的 SKILL.md 和 references 为准，两者不一致时以 references 为准。
 
 ## 隐私与模板化声明
 
@@ -820,7 +822,7 @@ Bun 的安装目录通常由 `BUN_INSTALL` 控制。缓存变量需要按当前 
 
 设置用户环境变量后：
 
-1. 关闭所有终端、IDE、Codex、VS Code、JetBrains。
+1. 关闭所有终端、IDE、AI 编程工具、VS Code、JetBrains。
 2. 重新打开终端。
 3. 用工具自己的 `config get` 或 `cache dir` 命令确认路径。
 4. 再清理 C 盘旧缓存。

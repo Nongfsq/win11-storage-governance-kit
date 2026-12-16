@@ -49,11 +49,8 @@ Consequences:
 
 Before planning a target size:
 
-```powershell
-# Requires an elevated PowerShell session.
-Get-Partition -DiskNumber <n> | Sort-Object Offset | Select-Object PartitionNumber, DriveLetter, Offset, Size, Type
-Get-PartitionSupportedSize -DriveLetter <Letter>
-```
+- Read the partition order of the disk (Disk Management shows it left to right).
+- Read the supported size range of the partition; this needs admin rights. In PowerShell: `Get-PartitionSupportedSize -DriveLetter <Letter>`.
 
 `SizeMin` is often held up by unmovable files such as the NTFS change journal (`$UsnJrnl`), the page file, the hibernation file, or shadow copies. Plan the target above `SizeMin` with margin, not at it.
 
@@ -69,16 +66,12 @@ Offer the options up front, not only when asked:
 
 Changing, merging, or retiring a drive letter breaks everything that points at it. Count references first (read-only, local audit only):
 
-```powershell
-$letter = '<Letter>:'
-[Environment]::GetEnvironmentVariables('User').GetEnumerator()    | Where-Object { "$($_.Value)" -like "*$letter*" }
-[Environment]::GetEnvironmentVariables('Machine').GetEnumerator() | Where-Object { "$($_.Value)" -like "*$letter*" }
-($env:Path -split ';') | Where-Object { $_ -like "$letter*" }
-Get-ScheduledTask | Where-Object { $_.Actions.Execute -like "$letter*" } | Select-Object TaskName
-Get-CimInstance Win32_Service | Where-Object { $_.PathName -like "*$letter*" } | Select-Object Name
-```
+- User and machine environment variables whose value contains the letter.
+- PATH entries on that drive.
+- Scheduled tasks and services whose command runs from that drive.
+- Config files and scripts the user maintains, shortcuts, launcher library records, and junction targets.
 
-Also search config files and scripts the user maintains (for example with `rg -l "<Letter>:\\\\"`), shortcuts, launcher library records, and junction targets. When the count is high, a merge or letter change is expensive; say so and compare it with the benefit from section 1.
+When the count is high, a merge or letter change is expensive; say so and compare it with the benefit from section 1.
 
 ## 6. Placement Rules
 

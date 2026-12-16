@@ -1,6 +1,6 @@
 # Project Rules
 
-This repository is a reusable Windows 11 storage governance kit. It starts from C-drive cleanup and covers the whole machine.
+This repository is a reusable Windows 11 storage governance kit, published as a portable Agent Skill. It starts from C-drive cleanup and covers the whole machine.
 
 Project profile: `docs/agents/project-profile.md`
 
@@ -14,16 +14,17 @@ Project profile: `docs/agents/project-profile.md`
 
 ## Editing
 
-- Keep `skills/win11-storage-governance/SKILL.md` concise.
-- Put detailed workflow material in one-level files under `skills/win11-storage-governance/references`, and route each one from the SKILL.md reference table.
-- Keep the long human documents in `docs/windows-11-c-drive-governance.md` (C drive) and `docs/windows-11-multi-drive-governance.md` (whole machine).
-- Keep `README.md` and `README.zh-CN.md` in sync: same sections, same facts.
-- Templates that change data or partitions default to a dry run and check their target before acting.
-- Use PowerShell-compatible examples for Windows operations.
-- Avoid destructive scripts. Installers must not overwrite without an explicit force flag.
+- The kit is knowledge, not code. Do not add install scripts, helper scripts, or runtime dependencies for users; agents carry out the steps with the tools they already have.
+- Commands in references are single-line examples of built-in or common tools. Describe checks in words; no multi-line script templates.
+- Stay agent-neutral: no host-specific metadata files or wording that assumes one agent product.
+- Keep `skills/win11-storage-governance/SKILL.md` concise (at most 120 lines) and route every reference from its table.
+- Put detailed workflow material in one-level files under `skills/win11-storage-governance/references`. They are the source of truth; the long guides in `docs/` follow them.
+- Keep `README.md` and the five translations in `i18n/` in sync: same sections, same prompts, same links. English is the semantic source; translations are written natively, not word for word.
 
 ## Validation
 
-- Run `python scripts/validate-pack.py --self-test` and `python scripts/validate-pack.py .` before every commit. GitHub Actions is disabled for this repository, so these local runs are the gate.
-- Update `CHANGELOG.md`, `VERSION`, and the `skill-pack.json` version together.
-- When available, run the system `quick_validate.py` against `skills/win11-storage-governance`.
+- Maintainer tooling is one std-only Rust program in `tools/validate`. Before every commit run:
+  - `cargo test --manifest-path tools/validate/Cargo.toml`
+  - `cargo run --manifest-path tools/validate/Cargo.toml -- .`
+- GitHub Actions is disabled for this repository, so these local runs are the gate.
+- Update `CHANGELOG.md` and `VERSION` together.

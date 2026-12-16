@@ -9,10 +9,11 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Validator self-test
-        run: python scripts/validate-pack.py --self-test
-      - name: Validate pack
-        run: python scripts/validate-pack.py .
+      - name: Format and lint
+        run: |
+          cargo fmt --manifest-path tools/validate/Cargo.toml --check
+          cargo clippy --manifest-path tools/validate/Cargo.toml --all-targets -- -D warnings
+      - name: Validator tests
+        run: cargo test --manifest-path tools/validate/Cargo.toml
+      - name: Validate repository
+        run: cargo run --manifest-path tools/validate/Cargo.toml -- .

@@ -1,0 +1,9 @@
+[package]
+name = "kit-validate"
+version = "0.3.0"
+edition = "2021"
+description = "Maintainer check for the storage governance skill kit: structure, version agreement, README parity, privacy."
+license = "MIT"
+publish = false
+
+[dependencies]
