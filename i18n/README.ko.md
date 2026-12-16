@@ -16,13 +16,17 @@
 웹을 읽을 수 있는 AI 에이전트(Claude Code, Codex, Cursor 등)에 아래 문장을 그대로 붙여 넣으세요:
 
 ```text
-https://github.com/Nongfsq/win11-storage-governance-kit 를 읽고 skills/win11-storage-governance/SKILL.md 를 따라 주세요. 이 Windows 11의 저장 공간을 계획해 주세요. C 드라이브를 정리하고, 옮긴 데이터를 다른 어느 드라이브에 둘지 정해 주세요. 이 컴퓨터를 살펴보거나 바꾸기 전에는 반드시 먼저 물어봐 주세요.
+https://github.com/Nongfsq/win11-storage-governance-kit 을 읽고 skills/win11-storage-governance/SKILL.md 를 따라 주세요.
+이 Windows 11의 저장 공간을 계획해 주세요.
+C 드라이브를 정리하고, 옮긴 데이터를 다른 어느 드라이브에 둘지 정해 주세요.
+이 컴퓨터를 살펴보거나 바꾸기 전에는 반드시 먼저 물어봐 주세요.
 ```
 
 다음에도 쓸 수 있도록 skill로 설치하려면:
 
 ```text
-https://github.com/Nongfsq/win11-storage-governance-kit 의 skills/win11-storage-governance 폴더를 agent skill로 당신의 skills 디렉터리에 설치하고, 준비되면 알려 주세요.
+https://github.com/Nongfsq/win11-storage-governance-kit 의 skills/win11-storage-governance 폴더를
+agent skill로 당신의 skills 디렉터리에 설치하고, 준비되면 알려 주세요.
 ```
 
 ## 하는 일

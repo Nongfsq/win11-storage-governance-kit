@@ -16,13 +16,17 @@
 Paste this into any AI agent that can read the web (Claude Code, Codex, Cursor, and others):
 
 ```text
-Read https://github.com/Nongfsq/win11-storage-governance-kit and follow skills/win11-storage-governance/SKILL.md. Plan my Windows 11 storage: clean up the C drive and decide where the moved data should go on my other drives. Ask me before inspecting or changing anything on this computer.
+Read https://github.com/Nongfsq/win11-storage-governance-kit and follow skills/win11-storage-governance/SKILL.md.
+Plan my Windows 11 storage: clean up the C drive and decide where the moved data should go on my other drives.
+Ask me before inspecting or changing anything on this computer.
 ```
 
 To keep it as a skill for next time:
 
 ```text
-Install the agent skill in the skills/win11-storage-governance folder of https://github.com/Nongfsq/win11-storage-governance-kit into your skills directory, then tell me it is ready.
+Install the agent skill from https://github.com/Nongfsq/win11-storage-governance-kit
+(the skills/win11-storage-governance folder) into your skills directory.
+Tell me when it is ready.
 ```
 
 ## What It Does

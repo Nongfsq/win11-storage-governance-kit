@@ -16,13 +16,16 @@
 把下面这段话粘贴给任何能读网页的 AI agent（Claude Code、Codex、Cursor 等都可以）：
 
 ```text
-阅读 https://github.com/Nongfsq/win11-storage-governance-kit ，按 skills/win11-storage-governance/SKILL.md 操作。帮我规划这台 Windows 11 的存储：清理 C 盘，并决定搬出来的数据放到其他哪块盘。检查或改动这台电脑上的任何东西之前，先问我。
+阅读 https://github.com/Nongfsq/win11-storage-governance-kit ，按 skills/win11-storage-governance/SKILL.md 操作。
+帮我规划这台 Windows 11 的存储：清理 C 盘，并决定搬出来的数据放到其他哪块盘。
+检查或改动这台电脑上的任何东西之前，先问我。
 ```
 
 想以后一直能用，就装成 skill：
 
 ```text
-把 https://github.com/Nongfsq/win11-storage-governance-kit 里 skills/win11-storage-governance 文件夹作为 agent skill 安装到你的 skills 目录，装好后告诉我。
+把 https://github.com/Nongfsq/win11-storage-governance-kit 里的 skills/win11-storage-governance 文件夹
+作为 agent skill 安装到你的 skills 目录，装好后告诉我。
 ```
 
 ## 它能做什么

@@ -16,13 +16,17 @@
 Web を読める AI エージェント（Claude Code、Codex、Cursor など）に、次の文をそのまま貼り付けてください：
 
 ```text
-https://github.com/Nongfsq/win11-storage-governance-kit を読み、skills/win11-storage-governance/SKILL.md に従ってください。この Windows 11 のストレージを計画してください。C ドライブを整理し、移したデータをほかのどのドライブに置くかを決めてください。このパソコンを調べたり変更したりする前に、必ず私に確認してください。
+https://github.com/Nongfsq/win11-storage-governance-kit を読み、skills/win11-storage-governance/SKILL.md に従ってください。
+この Windows 11 のストレージを計画してください。
+C ドライブを整理し、移したデータをほかのどのドライブに置くかを決めてください。
+このパソコンを調べたり変更したりする前に、必ず私に確認してください。
 ```
 
 次回からも使えるよう skill として入れておく場合：
 
 ```text
-https://github.com/Nongfsq/win11-storage-governance-kit の skills/win11-storage-governance フォルダーを agent skill としてあなたの skills ディレクトリにインストールし、準備ができたら教えてください。
+https://github.com/Nongfsq/win11-storage-governance-kit の skills/win11-storage-governance フォルダーを
+agent skill としてあなたの skills ディレクトリにインストールし、準備ができたら教えてください。
 ```
 
 ## できること

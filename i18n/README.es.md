@@ -16,13 +16,17 @@
 Pega esto en cualquier agente de IA que pueda leer la web (Claude Code, Codex, Cursor y otros):
 
 ```text
-Lee https://github.com/Nongfsq/win11-storage-governance-kit y sigue skills/win11-storage-governance/SKILL.md. Planifica el almacenamiento de mi Windows 11: limpia la unidad C y decide en qué otras unidades debe ir lo que se mueva. Pregúntame antes de revisar o cambiar cualquier cosa en este equipo.
+Lee https://github.com/Nongfsq/win11-storage-governance-kit y sigue skills/win11-storage-governance/SKILL.md.
+Planifica el almacenamiento de mi Windows 11: limpia la unidad C y decide en qué otras unidades debe ir lo que se mueva.
+Pregúntame antes de revisar o cambiar cualquier cosa en este equipo.
 ```
 
 Para dejarla instalada como skill para la próxima vez:
 
 ```text
-Instala como agent skill la carpeta skills/win11-storage-governance de https://github.com/Nongfsq/win11-storage-governance-kit en tu directorio de skills y avísame cuando esté lista.
+Instala como agent skill la carpeta skills/win11-storage-governance de
+https://github.com/Nongfsq/win11-storage-governance-kit
+en tu directorio de skills y avísame cuando esté lista.
 ```
 
 ## Qué hace
