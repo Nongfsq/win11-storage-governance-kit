@@ -53,15 +53,7 @@ Look for entries that point at paths that no longer exist:
 - Junctions and symbolic links that pointed into the old location.
 - Mod managers, trainers, or overlays configured with the old path.
 
-```powershell
-# Uninstall entries whose InstallLocation no longer exists (read-only)
-$keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
-        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*',
-        'HKCU:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*'
-Get-ItemProperty $keys -ErrorAction SilentlyContinue |
-    Where-Object { $_.InstallLocation -and -not (Test-Path -LiteralPath $_.InstallLocation) } |
-    Select-Object DisplayName, InstallLocation
-```
+For uninstall entries, read the `InstallLocation` values under the per-machine (64-bit and 32-bit) and per-user `...\CurrentVersion\Uninstall` registry keys, and list those whose folder no longer exists.
 
 ## 5. Compression and Placement
 

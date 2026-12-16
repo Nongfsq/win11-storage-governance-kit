@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 - 2026-12-15
+
+- Agent-neutral: removed `agents/openai.yaml` and Codex-specific wording; the kit is a portable Agent Skill that any agent can install or read from the repository link.
+- No scripts for users: removed `scripts/install.ps1`. The README's prompt asks the agent to install the skill itself.
+- References describe checks in words and keep only single-line built-in commands as examples; multi-line PowerShell templates are gone.
+- Minimal multilingual READMEs: English in `README.md`, plus Simplified Chinese, Traditional Chinese, Japanese, Korean, and Spanish in `i18n/`, each with a language switcher and a copy-paste prompt.
+- Replaced the Python validator with a std-only Rust tool in `tools/validate` (`cargo test`, `cargo run -- .`); it also checks SKILL.md frontmatter, so the Python `quick_validate.py` step is no longer needed.
+- Project engineering: removed `skill-pack.json` (version now lives only in `VERSION` and `CHANGELOG.md`); merged agent compatibility notes into `docs/compatibility.md`; removed `docs/brand-metadata.md`; added `docs/README.md` as the docs index; marked references as the source of truth over the long guides; documented tag-based releases.
+
 ## 0.2.0 - 2026-12-15
 
 - Widened scope from C-drive cleanup to whole-machine storage governance: the C drive stays the entry point, and plans now cover where moved data lands.

@@ -21,15 +21,13 @@ Before planning C-drive moves, learn what the rest of the machine can hold. Foll
 For a local audit, prefer:
 
 - WizTree, TreeSize, or Windows Storage Settings for first-pass sizing.
-- PowerShell only for scoped, read-only checks.
+- Disk Management and Settings > System > Storage for disks, partition order, and free space.
+- Shell commands only for scoped, read-only checks.
 - Package-manager and launcher views that list state without changing it.
 
-Common scoped commands:
+Common read-only commands (examples; any equivalent works):
 
-```powershell
-Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, MediaType, Size
-Get-Partition | Sort-Object DiskNumber, Offset | Select-Object DiskNumber, PartitionNumber, DriveLetter, Size
-Get-Volume | Select-Object DriveLetter, FileSystemType, Size, SizeRemaining
+```text
 powercfg /a
 Dism.exe /Online /Cleanup-Image /AnalyzeComponentStore
 winget upgrade

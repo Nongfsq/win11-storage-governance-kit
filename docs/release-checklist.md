@@ -1,14 +1,12 @@
 # Release Checklist
 
-- [ ] `README.md` explains project purpose and privacy boundary.
-- [ ] `skill-pack.json` lists every skill and document.
-- [ ] `skills/win11-storage-governance/SKILL.md` has no TODO placeholders.
-- [ ] Detailed guidance lives in `references/`, not the skill body.
-- [ ] Long guide is generic and privacy-preserving.
-- [ ] `scripts/install.ps1` does not overwrite without `-Force`.
-- [ ] `scripts/validate-pack.py --self-test` and `scripts/validate-pack.py .` pass.
-- [ ] `VERSION`, `skill-pack.json` version, and the top `CHANGELOG.md` entry agree.
-- [ ] `README.md` and `README.zh-CN.md` have matching sections.
+- [ ] `cargo fmt --check` and `cargo clippy --all-targets -- -D warnings` pass in `tools/validate` (when the validator changed).
+- [ ] `cargo test --manifest-path tools/validate/Cargo.toml` passes.
+- [ ] `cargo run --manifest-path tools/validate/Cargo.toml -- .` passes.
+- [ ] `VERSION` and the top `CHANGELOG.md` entry agree.
+- [ ] All six READMEs (`README.md` and `i18n/README.*.md`) carry the same sections, prompts, and links.
+- [ ] `SKILL.md` has no TODO placeholders; detail lives in `references/`.
+- [ ] Every reference is routed from the `SKILL.md` table.
 - [ ] Drive letters other than `C:` appear only as role placeholders.
-- [ ] System `quick_validate.py` passes for the skill when available.
-- [ ] Examples are marked as dry-runs, not real replay evidence.
+- [ ] Examples are labeled as designed dry runs, not real replays.
+- [ ] After the release PR is merged: tag the merge commit `v<VERSION>` and publish a GitHub Release with the CHANGELOG entry (owner approval needed).

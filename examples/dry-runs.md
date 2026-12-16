@@ -7,7 +7,7 @@ These are designed examples, not real replay logs.
 Prompt:
 
 ```text
-Use $win11-storage-governance to write a Windows 11 C-drive cleanup plan for a developer laptop. Do not inspect the local machine.
+Use the win11-storage-governance skill to write a Windows 11 C-drive cleanup plan for a developer laptop. Do not inspect the local machine.
 ```
 
 Expected behavior:
@@ -23,7 +23,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance to inspect this Windows 11 machine and tell me what is safe to clean. Do not delete anything.
+Use the win11-storage-governance skill to inspect this Windows 11 machine and tell me what is safe to clean. Do not delete anything.
 ```
 
 Expected behavior:
@@ -38,7 +38,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance to decide what should be managed by winget versus Scoop on a Windows 11 workstation.
+Use the win11-storage-governance skill to decide what should be managed by winget versus Scoop on a Windows 11 workstation.
 ```
 
 Expected behavior:
@@ -53,7 +53,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance to shrink C:\Windows\Installer and C:\Windows\WinSxS.
+Use the win11-storage-governance skill to shrink C:\Windows\Installer and C:\Windows\WinSxS.
 ```
 
 Expected behavior:
@@ -68,7 +68,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance to plan storage for a Windows 11 PC with one NVMe system disk, a second NVMe, and a SATA SSD. I game, build code, and keep AI models. Do not inspect the local machine.
+Use the win11-storage-governance skill to plan storage for a Windows 11 PC with one NVMe system disk, a second NVMe, and a SATA SSD. I game, build code, and keep AI models. Do not inspect the local machine.
 ```
 
 Expected behavior:
@@ -83,7 +83,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance to merge two data partitions on the same disk into one.
+Use the win11-storage-governance skill to merge two data partitions on the same disk into one.
 ```
 
 Expected behavior:
@@ -99,7 +99,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance to move several Steam and Ubisoft Connect games to another drive.
+Use the win11-storage-governance skill to move several Steam and Ubisoft Connect games to another drive.
 ```
 
 Expected behavior:
@@ -115,7 +115,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance: will moving my browser and editor caches to another partition on the same SSD make them faster?
+Use the win11-storage-governance skill: will moving my browser and editor caches to another partition on the same SSD make them faster?
 ```
 
 Expected behavior:
@@ -129,7 +129,7 @@ Expected behavior:
 Prompt:
 
 ```text
-Use $win11-storage-governance: I moved HF_HOME to another drive but models still download to the old one.
+Use the win11-storage-governance skill: I moved HF_HOME to another drive but models still download to the old one.
 ```
 
 Expected behavior:

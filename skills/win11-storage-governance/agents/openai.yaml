@@ -1,6 +1,0 @@
-interface:
-  display_name: "Win11 Storage Governance"
-  short_description: "Safe Win11 C-drive and whole-machine storage planning"
-  default_prompt: "Use $win11-storage-governance to create a safe Windows 11 storage plan: clean the C drive and decide where the moved data should land on this machine's other drives."
-policy:
-  allow_implicit_invocation: true

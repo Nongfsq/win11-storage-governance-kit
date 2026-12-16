@@ -16,55 +16,35 @@ Many tools read a general root variable and also more specific ones that overrid
 
 Example: Hugging Face reads `HF_HOME`, but `HF_HUB_CACHE`, the legacy `HUGGINGFACE_HUB_CACHE`, and the deprecated `TRANSFORMERS_CACHE` take precedence for their parts. When moving `HF_HOME`, remove or update those too.
 
-Check for leftovers that point at missing paths:
-
-```powershell
-foreach ($scope in 'User', 'Machine') {
-    [Environment]::GetEnvironmentVariables($scope).GetEnumerator() |
-        Where-Object { "$($_.Value)" -match '^[A-Za-z]:\\' -and -not (Test-Path -LiteralPath "$($_.Value)") } |
-        ForEach-Object { "$scope  $($_.Key) = $($_.Value)" }
-}
-```
+Check for leftovers: list user and machine environment variables whose value is a path that no longer exists, and variables of the same tool family that point at different roots.
 
 ## 3. Junctions Go Stale
 
 Old junctions (for example under `~\.cache\` or `%LOCALAPPDATA%\<tool>`) keep pointing at the previous cache location after the cache moves. Update them together with the environment variables, or remove them when the tool now uses the variable.
 
-```powershell
-# Junctions and symlinks in a folder, with their targets and whether the target exists
-Get-ChildItem -LiteralPath "$env:LOCALAPPDATA", "$HOME\.cache" -Force -ErrorAction SilentlyContinue |
-    Where-Object { $_.LinkType } |
-    Select-Object FullName, LinkType, @{ n = 'Target'; e = { $_.Target } }, @{ n = 'TargetExists'; e = { Test-Path -LiteralPath "$($_.Target)" } }
-```
+To find them, list the links under the usual cache homes (`%LOCALAPPDATA%`, `~\.cache`) with their targets, and flag targets that are missing or point at the old location. `dir /AL` in a folder lists its junctions and symbolic links.
 
 ## 4. Trust the Tool's Own Report
 
 Ask each tool where it actually writes, before and after the change:
 
-```powershell
+```text
 npm config get cache
 pnpm store path
 pnpm config get cache-dir
 uv cache dir
 pip cache dir
-cargo --version; $env:CARGO_HOME
+rustup show home
 ```
 
 If a tool is not listed, find its documented command or setting (`adaptive-planning.md`, research) rather than guessing from folder names.
 
 ## 5. PATH and Variable Rules
 
-- One copy of each command on PATH. Uninstall the old version before installing a new one; `Get-Command <name> -All` shows duplicates.
+- One copy of each command on PATH. Uninstall the old version before installing a new one; `where <name>` shows duplicates.
 - Machine PATH: Windows directories and tools every account and service needs. User PATH: developer tools. Neither holds paths into another user's profile.
 - No dead or duplicate PATH entries.
-- Change PATH and variables with `[Environment]::SetEnvironmentVariable`, after saving the old values:
-
-```powershell
-$stamp = Get-Date -Format 'yyyyMMdd-HHmmss'
-@{ User = [Environment]::GetEnvironmentVariables('User'); Machine = [Environment]::GetEnvironmentVariables('Machine') } |
-    ConvertTo-Json -Depth 3 | Set-Content -LiteralPath "<DataDrive>:\Backups\env\env-$stamp.json"
-```
-
+- Change PATH and variables through the supported interface (System Properties > Environment Variables, or the shell's equivalent), after saving the old values of both scopes to `<DataDrive>:\Backups\env\`.
 - Installers and package managers may rewrite variables or PATH during install or update (for example a package manifest that sets its own cache variables). After installs and updates, re-check the variables the plan relies on, and automate the repair if it recurs.
 
 ## 6. Leave App Caches Alone

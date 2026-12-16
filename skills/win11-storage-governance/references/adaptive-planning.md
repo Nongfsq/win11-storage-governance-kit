@@ -15,11 +15,7 @@ Template mode: ask the user for these facts. Local audit mode (explicit request 
 | Large-data owners | Games, models, VMs, media often outweigh C-drive bloat | WizTree or TreeSize, launcher storage pages |
 | References to each drive letter | Changing or merging a drive is costly when many things point at it | See `drive-roles-and-moves.md`, migration cost |
 
-```powershell
-Get-PhysicalDisk | Select-Object DeviceId, FriendlyName, MediaType, BusType, Size
-Get-Partition | Sort-Object DiskNumber, Offset | Select-Object DiskNumber, PartitionNumber, DriveLetter, Offset, Size, Type
-Get-Volume | Select-Object DriveLetter, FileSystemType, FileSystemLabel, Size, SizeRemaining
-```
+Disk Management and Settings > System > Storage show most of this without any command. The sources in the table are examples; use whatever the agent's environment offers.
 
 Do not record disk serial numbers or volume labels that name a person in reusable output.
 
