@@ -12,6 +12,12 @@ The skill should trigger for:
 - Browser profile/cache cleanup.
 - Chat app and Electron updater cleanup safety.
 - Recurring cleanup automation.
+- Drive role design across several disks or partitions.
+- Dev Drive scope and setup.
+- Partition merge, shrink, or extend feasibility.
+- Moving data between drives with verification.
+- Moving or relinking games across Steam, Epic, EA, Ubisoft Connect, or Xbox libraries.
+- Stale cache environment variables, dead PATH entries, broken junctions.
 
 The skill should not trigger for:
 
@@ -19,3 +25,5 @@ The skill should not trigger for:
 - macOS/Linux package-manager questions.
 - App-specific support where storage is not part of the issue.
 - Requests to delete files without storage-governance context.
+- Game performance tuning, mods, or launcher account problems unrelated to storage.
+- Data recovery from failed or corrupted disks.

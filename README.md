@@ -2,9 +2,9 @@
 
 [中文文档](README.zh-CN.md) | English
 
-A Codex Skills kit for fixing Windows 11 system-drive bloat.
+A Codex Skills kit for Windows 11 storage: it starts with system-drive bloat and follows the data to the rest of the machine.
 
-This project turns a practical Windows 11 C-drive cleanup workflow into a reusable agent skill and reference runbook. The core idea is not simply to delete files. It is to govern the system drive: classify what is safe to clean, move large regenerable caches away from `C:`, configure package managers and developer tools to use stable non-system locations, and keep Windows-managed directories under official maintenance paths.
+This project turns a practical Windows 11 storage workflow into a reusable agent skill and reference runbooks. The core idea is not simply to delete files. It is to govern storage: classify what is safe to clean, move large regenerable caches away from `C:`, decide which drive each kind of data belongs on, move it with verification, and keep Windows-managed directories under official maintenance paths.
 
 ## What Problem It Solves
 
@@ -21,6 +21,18 @@ Most cleanup guides treat these as isolated junk folders. That is not enough. Th
 
 This kit provides that policy.
 
+## From the C Drive to the Whole Machine
+
+Cleaning `C:` pushes data somewhere else. If the plan only looks at `C:`, it is easy to move caches to a partition on the same disk (no speed gain), put SDKs on a Dev Drive, strand space while merging partitions, or leave launchers and environment variables pointing at old paths. So the skill surveys the whole machine first and adapts to it:
+
+- **Survey first.** Physical disks, media, partition order, free space, Dev Drive support, and who owns the large data.
+- **Adaptive layout.** Patterns for one SSD, SSD plus HDD, several NVMe disks, with or without a Dev Drive. Drive roles (`<ToolsDrive>`, `<DevDrive>`, `<GamesDrive>`, ...) map to whatever letters the device has.
+- **Worth-it check.** Every move names its benefit: performance, space, or consolidation.
+- **Verified moves.** Copy, hash-verify with zero differences, then delete; guarded, dry-run-first scripts for partitions.
+- **Games and launchers.** Steam, Epic, EA, Ubisoft Connect, and Xbox library moves, shared installs, account ownership, stale records.
+- **Cache hygiene.** More specific environment variables that override general ones, stale junctions, one copy of each tool on PATH.
+- **Research and learn.** For tools the kit does not cover, the agent looks up current official documentation, confirms on the device, and records anonymized findings.
+
 ## Core Principles
 
 - **Observe before deleting.** Find the real large directories first.
@@ -28,6 +40,7 @@ This kit provides that policy.
 - **Use official tools first.** WinSxS, Windows Update, Store/UWP apps, Visual Studio, drivers, and MSI repair should not be handled by blind filesystem deletion.
 - **Migrate what will grow again.** Developer caches, package caches, downloads, models, game libraries, and shader caches should have explicit non-system locations.
 - **Do not move whole system state.** Do not junction `C:\Windows\Installer`, `C:\Windows\WinSxS`, `C:\Program Files\WindowsApps`, the whole user profile, the whole `AppData`, or the whole `ProgramData`.
+- **Move only with a reason, and verify.** Name the benefit; copy, hash-verify, then delete.
 - **Protect privacy.** The skill defaults to template-only planning and does not inspect local user folders, registry, environment variables, logs, or package inventories unless explicitly asked.
 
 ## Repository Layout
@@ -36,6 +49,8 @@ This kit provides that policy.
 .
 ├── docs/
 │   ├── windows-11-c-drive-governance.md
+│   ├── windows-11-multi-drive-governance.md
+│   ├── agents/project-profile.md
 │   ├── compatibility.md
 │   ├── trigger-tuning.md
 │   └── ...
@@ -72,13 +87,25 @@ Use it when the user asks about:
 - winget versus Scoop.
 - Moving package-manager, developer, AI, browser, or shader caches.
 - Designing a recurring cleanup policy.
-- Creating a safe cleanup plan for one Windows 11 device or a fleet of similar devices.
+- Deciding drive roles across several disks, and whether a Dev Drive is worth it.
+- Merging, shrinking, or extending partitions, or retiring a drive letter.
+- Moving games between drives and launcher libraries.
+- Fixing caches that still land on the old drive after a move.
+- Creating a safe plan for one Windows 11 device or a fleet of similar devices.
 
-The skill is intentionally concise. Detailed logic lives in:
+The skill is intentionally concise. Detailed logic lives in `skills/win11-storage-governance/references/`:
 
-- `skills/win11-storage-governance/references/safety-model.md`
-- `skills/win11-storage-governance/references/runbook.md`
-- `skills/win11-storage-governance/references/device-profile-template.md`
+- `adaptive-planning.md`: whole-machine survey, layout patterns, research and learning.
+- `safety-model.md`: deletion, migration, and partition red lines and risk categories.
+- `runbook.md`: staged procedure from scope to automation.
+- `drive-roles-and-moves.md`: drive roles, worth-it check, Dev Drive scope, partition feasibility, migration cost.
+- `verified-migration.md`: copy-verify-delete, guarded scripts, registry backup, hard links, WOF compression, Windows pitfalls.
+- `game-libraries.md`: launcher moves, shared installs, account ownership, post-move sweep.
+- `cache-and-env-hygiene.md`: cache variables, junctions, PATH, tool self-reports.
+- `agent-conduct.md`: stopping, honesty about reasons, presenting options.
+- `device-profile-template.md`: reusable profile for another device.
+
+Human guides (Chinese): `docs/windows-11-c-drive-governance.md` (C drive) and `docs/windows-11-multi-drive-governance.md` (whole machine).
 
 ## Install the Codex Skill
 
@@ -106,6 +133,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\install.ps1 -Force
 Use $win11-storage-governance to create a safe Windows 11 C-drive cleanup and storage migration plan for a developer workstation. Do not inspect the local machine.
 ```
 
+For the whole machine:
+
+```text
+Use $win11-storage-governance to plan where data should live on a Windows 11 PC with two NVMe disks and a SATA SSD, used for games and code. Do not inspect the local machine.
+```
+
 For a local audit, be explicit:
 
 ```text
@@ -114,11 +147,14 @@ Use $win11-storage-governance to inspect this Windows 11 machine and report what
 
 ## Validation
 
-Validate the pack:
+Validate the pack, and check that the validator still catches known defects:
 
 ```powershell
+python .\scripts\validate-pack.py --self-test
 python .\scripts\validate-pack.py .
 ```
+
+The validator checks required files, that every reference is routed from `SKILL.md`, that `VERSION`, `skill-pack.json`, and `CHANGELOG.md` agree, that both READMEs keep the same sections, and that no private details or concrete drive letters other than `C:` slip in. Validation runs locally; the included GitHub workflow runs the same commands only where GitHub Actions is enabled.
 
 Validate the skill with Codex's system skill validator when available:
 
@@ -140,6 +176,8 @@ This project is conservative by design. It will not recommend manual deletion of
 - Do not manually delete `C:\Windows\WinSxS`.
 - Do not manually move `C:\Program Files\WindowsApps`.
 - Do not junction the whole `AppData`, user profile, or `ProgramData`.
+- Do not delete a source before its copy is hash-verified; deletions larger than the Recycle Bin are permanent.
+- Do not run partition changes without checking adjacency, shrink limits, and a backup.
 
 For high-risk areas, use official tools, vendor uninstallers, repair utilities, quarantine workflows, and rollback plans.
 

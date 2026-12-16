@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Validator self-test
+        run: python scripts/validate-pack.py --self-test
       - name: Validate pack
         run: python scripts/validate-pack.py .
