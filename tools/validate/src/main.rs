@@ -75,8 +75,46 @@ pub fn validate(root: &Path) -> Vec<String> {
     check_version(root, &mut errors);
     check_skill(root, &mut errors);
     check_readmes(root, &mut errors);
+    check_skill_language(root, &root.join(SKILL_DIR), &mut errors);
     scan_privacy(root, root, &mut errors);
     errors
+}
+
+/// The skill itself is English only; translations belong in `i18n/`.
+fn check_skill_language(root: &Path, dir: &Path, errors: &mut Vec<String>) {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return;
+    };
+    let mut paths: Vec<PathBuf> = entries.flatten().map(|entry| entry.path()).collect();
+    paths.sort();
+    for path in paths {
+        if path.is_dir() {
+            check_skill_language(root, &path, errors);
+            continue;
+        }
+        let Some(text) = read(&path) else { continue };
+        let rel = path
+            .strip_prefix(root)
+            .unwrap_or(&path)
+            .to_string_lossy()
+            .replace('\\', "/");
+        for (number, line) in text.lines().enumerate() {
+            if has_cjk(line) {
+                errors.push(format!(
+                    "Non-English (CJK) text in the skill (keep skills English-only) in {rel}:{}",
+                    number + 1
+                ));
+            }
+        }
+    }
+}
+
+/// Chinese, Japanese, or Korean characters, including full-width punctuation.
+fn has_cjk(line: &str) -> bool {
+    line.chars().any(|c| {
+        matches!(c as u32,
+            0x3000..=0x30FF | 0x3400..=0x4DBF | 0x4E00..=0x9FFF | 0xAC00..=0xD7AF | 0xFF00..=0xFFEF)
+    })
 }
 
 fn check_version(root: &Path, errors: &mut Vec<String>) {
@@ -487,6 +525,25 @@ mod tests {
         assert!(!has_concrete_app_manifest("appmanifest_<appid>.acf"));
         assert!(has_timestamp_name("copy-20260101-120000.log"));
         assert!(!has_timestamp_name("date 2026-12-15"));
+        assert!(has_cjk("Use for C盘清理"));
+        assert!(has_cjk("ディスク"));
+        assert!(has_cjk("디스크"));
+        assert!(!has_cjk("Plain English, café, naïve – dash"));
+    }
+
+    #[test]
+    fn catches_non_english_skill_text() {
+        assert_caught(
+            "language",
+            |r| {
+                append(
+                    r,
+                    &format!("{SKILL_DIR}/references/runbook.md"),
+                    "\n分区合并\n",
+                )
+            },
+            "Non-English (CJK) text in the skill",
+        );
     }
 
     #[test]
