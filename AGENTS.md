@@ -17,6 +17,7 @@ Project profile: `docs/agents/project-profile.md`
 - The kit is knowledge, not code. Do not add install scripts, helper scripts, or runtime dependencies for users; agents carry out the steps with the tools they already have.
 - Commands in references are single-line examples of built-in or common tools. Describe checks in words; no multi-line script templates.
 - Stay agent-neutral: no host-specific metadata files or wording that assumes one agent product.
+- Write everything under `skills/` in English only; translations belong in `i18n/`.
 - Keep `skills/win11-storage-governance/SKILL.md` concise (at most 120 lines) and route every reference from its table.
 - Put detailed workflow material in one-level files under `skills/win11-storage-governance/references`. They are the source of truth; the long guides in `docs/` follow them.
 - Keep `README.md` and the five translations in `i18n/` in sync: same sections, same prompts, same links. English is the semantic source; translations are written natively, not word for word.

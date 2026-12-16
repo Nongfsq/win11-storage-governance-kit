@@ -1,6 +1,6 @@
 ---
 name: win11-storage-governance
-description: Create safe, privacy-preserving Windows 11 storage plans that start from C-drive cleanup and cover where the data lands - drive roles, Dev Drive scope, partition merges, verified copy-then-delete migrations, game library moves across launchers, cache environment variables, and recurring maintenance. Use when the user asks about Win11 C盘清理, disk bloat, AppData, WinSxS, Windows Installer, WindowsApps, winget, Scoop, dev caches, Dev Drive, 分区合并, moving games between drives, Steam or other launcher libraries, stale junctions or cache variables, or storage layout across one or many Windows 11 devices.
+description: Create safe, privacy-preserving Windows 11 storage plans that start from C-drive cleanup and cover where the data lands - drive roles, Dev Drive scope, partition merges, verified copy-then-delete migrations, game library moves across launchers, cache environment variables, and recurring maintenance. Use when the user asks about a full Windows 11 C drive, disk bloat, AppData, WinSxS, Windows Installer, WindowsApps, winget, Scoop, dev caches, Dev Drive, merging or resizing partitions, moving games between drives, Steam or other launcher libraries, stale junctions or cache variables, or storage layout across one or many Windows 11 devices.
 ---
 
 # Win11 Storage Governance

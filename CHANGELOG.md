@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.1 - 2026-12-15
+
+- The skill is English-only: replaced the two Chinese trigger keywords in the SKILL.md description with English ones. Translations stay in `i18n/`.
+- The validator now rejects Chinese, Japanese, or Korean text anywhere under `skills/`.
+
 ## 0.3.0 - 2026-12-15
 
 - Agent-neutral: removed `agents/openai.yaml` and Codex-specific wording; the kit is a portable Agent Skill that any agent can install or read from the repository link.
